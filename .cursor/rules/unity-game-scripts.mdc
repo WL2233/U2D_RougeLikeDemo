@@ -1,0 +1,33 @@
+---
+description: 游戏 C# 脚本约定（排除第三方）
+globs: Assets/Script/**/*.cs
+alwaysApply: false
+---
+
+# 游戏脚本
+
+编辑前确认路径不在 `AstarPathfindingProject/`。
+
+## 模式
+
+```csharp
+// FSM：构造注入 owner，字典切换
+states.Add(StateType.Idle, new PlayerIdleState(this));
+TransitionState(StateType.Idle);
+
+// 单例：Awake 赋值
+public static GameManager instance;
+void Awake() { instance = this; }
+
+// Buff：SO + Apply
+public abstract class Buff : ScriptableObject {
+    public abstract void Apply();
+}
+```
+
+## 注意
+
+- 动画伤害 / 生成物：走 `*AnimationTrigger`，不要在状态 `Update` 里硬编码判定帧
+- 输入回调：`PlayerInput` SO 的 UnityAction，不要在 `Player` 里直接读旧 Input Manager
+- 2D：`Rigidbody2D` / `Physics2D.Overlap*`；Tag 与现有 Prefab 一致
+- 需要缓动时用已安装的 DOTween（`DG.Tweening`）

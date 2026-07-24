@@ -1,0 +1,23 @@
+---
+description: U2D Roguelike 项目范围与架构红线
+alwaysApply: true
+---
+
+# 项目红线
+
+- Unity 2021.3 LTS 2D Roguelike。详情见根目录 `AGENTS.md`。
+- **禁止修改**：`Assets/Script/AstarPathfindingProject/**`、`Assets/Plugins/Demigiant/**`。
+- 游戏逻辑在 `Assets/Script/` 其余目录；资产在 `Prefab` / `Scenes` / `Animation` / `Graphic`。
+
+# 动手前对齐
+
+- 角色行为 → `IState` FSM（参考 `StateMachine/Player`、`Enemy`）
+- 共享属性/受伤 → `Character`；跨系统 → 现有单例，不新建框架
+- 新 Buff → 继承 `Buff` SO + `.asset`，不写硬编码属性面板逻辑
+- 切场景 → `SceneLoader` + `ScreenFade` + Save/Load，不直接 `SceneManager.LoadScene` 裸调（除非已有同类写法且任务要求）
+- 敌人移动 → 用 A* `Seeker`，不重写寻路
+
+# 风格
+
+- 无 namespace、中文注释、`[SerializeField]`；不主动重命名历史拼写错误
+- 最小改动；复用现有单例 / SO / 动画事件模式
